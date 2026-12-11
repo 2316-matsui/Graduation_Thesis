@@ -1,0 +1,52 @@
+S:\soturon2026-matsui\npy
+各ファイルの形状:
+  0rpm: (500, 300, 64)
+  3000rpm: (500, 300, 64)
+  6000rpm: (500, 300, 64)
+  9000rpm: (500, 300, 64)
+
+結合後のデータ形状:
+  Xdata の形状: (2000, 300, 64)
+  label の形状: (2000,)
+[0]	train-mlogloss:0.95951	eval-mlogloss:1.07384
+[1]	train-mlogloss:0.70019	eval-mlogloss:0.90545
+[2]	train-mlogloss:0.52920	eval-mlogloss:0.78251
+[3]	train-mlogloss:0.40779	eval-mlogloss:0.69439
+[4]	train-mlogloss:0.32040	eval-mlogloss:0.63540
+[5]	train-mlogloss:0.24942	eval-mlogloss:0.58330
+[6]	train-mlogloss:0.19850	eval-mlogloss:0.53746
+[7]	train-mlogloss:0.15939	eval-mlogloss:0.50720
+[8]	train-mlogloss:0.12945	eval-mlogloss:0.49000
+[9]	train-mlogloss:0.10544	eval-mlogloss:0.46992
+[10]	train-mlogloss:0.08686	eval-mlogloss:0.45675
+[11]	train-mlogloss:0.07201	eval-mlogloss:0.44848
+[12]	train-mlogloss:0.06053	eval-mlogloss:0.43790
+[13]	train-mlogloss:0.05115	eval-mlogloss:0.43375
+[14]	train-mlogloss:0.04281	eval-mlogloss:0.43016
+[15]	train-mlogloss:0.03685	eval-mlogloss:0.42620
+[16]	train-mlogloss:0.03147	eval-mlogloss:0.42665
+[17]	train-mlogloss:0.02747	eval-mlogloss:0.42354
+[18]	train-mlogloss:0.02429	eval-mlogloss:0.41956
+[19]	train-mlogloss:0.02133	eval-mlogloss:0.41708
+[20]	train-mlogloss:0.01892	eval-mlogloss:0.41396
+[21]	train-mlogloss:0.01704	eval-mlogloss:0.41314
+[22]	train-mlogloss:0.01536	eval-mlogloss:0.41455
+[23]	train-mlogloss:0.01384	eval-mlogloss:0.41382
+[24]	train-mlogloss:0.01258	eval-mlogloss:0.41699
+[25]	train-mlogloss:0.01156	eval-mlogloss:0.41796
+[26]	train-mlogloss:0.01070	eval-mlogloss:0.41930
+[27]	train-mlogloss:0.00991	eval-mlogloss:0.42001
+[28]	train-mlogloss:0.00922	eval-mlogloss:0.42029
+[29]	train-mlogloss:0.00862	eval-mlogloss:0.41902
+[30]	train-mlogloss:0.00811	eval-mlogloss:0.41902
+[31]	train-mlogloss:0.00765	eval-mlogloss:0.42004
+findfont: Failed to find font weight 1000, now using 700.
+findfont: Failed to find font weight 80, now using 400.
+accuracy_score: 0.8400
+f1_score: 0.8379
+confusion_matrix（行: actual, 列: predict, 件数）:
+[[93  0  7  0]
+ [ 0 96  3  1]
+ [ 0 13 87  0]
+ [ 0 11 29 60]]
+ConfusionMatrixを出力しました。

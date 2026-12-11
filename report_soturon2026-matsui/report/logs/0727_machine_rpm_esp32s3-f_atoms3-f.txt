@@ -1,0 +1,55 @@
+s:\soturon2026-matsui\npy
+各ファイルの形状:
+  0rpm: (500, 1, 64)
+  3000rpm: (500, 1, 64)
+  6000rpm: (500, 1, 64)
+  9000rpm: (500, 1, 64)
+
+結合後のデータ形状:
+  Xdata の形状: (2000, 1, 64)
+  label の形状: (2000,)
+[0]	train-mlogloss:0.88917	eval-mlogloss:0.92638
+[1]	train-mlogloss:0.62290	eval-mlogloss:0.67549
+[2]	train-mlogloss:0.45133	eval-mlogloss:0.51624
+[3]	train-mlogloss:0.33271	eval-mlogloss:0.40409
+[4]	train-mlogloss:0.24854	eval-mlogloss:0.32397
+[5]	train-mlogloss:0.18675	eval-mlogloss:0.26829
+[6]	train-mlogloss:0.14244	eval-mlogloss:0.22658
+[7]	train-mlogloss:0.10955	eval-mlogloss:0.19411
+[8]	train-mlogloss:0.08474	eval-mlogloss:0.17185
+[9]	train-mlogloss:0.06642	eval-mlogloss:0.15214
+[10]	train-mlogloss:0.05236	eval-mlogloss:0.13815
+[11]	train-mlogloss:0.04163	eval-mlogloss:0.12626
+[12]	train-mlogloss:0.03338	eval-mlogloss:0.11716
+[13]	train-mlogloss:0.02706	eval-mlogloss:0.10924
+[14]	train-mlogloss:0.02219	eval-mlogloss:0.10360
+[15]	train-mlogloss:0.01855	eval-mlogloss:0.10011
+[16]	train-mlogloss:0.01556	eval-mlogloss:0.09764
+[17]	train-mlogloss:0.01323	eval-mlogloss:0.09448
+[18]	train-mlogloss:0.01138	eval-mlogloss:0.09171
+[19]	train-mlogloss:0.01001	eval-mlogloss:0.09042
+[20]	train-mlogloss:0.00880	eval-mlogloss:0.08811
+[21]	train-mlogloss:0.00776	eval-mlogloss:0.08695
+[22]	train-mlogloss:0.00709	eval-mlogloss:0.08769
+[23]	train-mlogloss:0.00643	eval-mlogloss:0.08615
+[24]	train-mlogloss:0.00594	eval-mlogloss:0.08551
+[25]	train-mlogloss:0.00544	eval-mlogloss:0.08604
+[26]	train-mlogloss:0.00508	eval-mlogloss:0.08620
+[27]	train-mlogloss:0.00475	eval-mlogloss:0.08694
+[28]	train-mlogloss:0.00449	eval-mlogloss:0.08739
+[29]	train-mlogloss:0.00426	eval-mlogloss:0.08664
+[30]	train-mlogloss:0.00403	eval-mlogloss:0.08653
+[31]	train-mlogloss:0.00384	eval-mlogloss:0.08723
+[32]	train-mlogloss:0.00372	eval-mlogloss:0.08693
+[33]	train-mlogloss:0.00360	eval-mlogloss:0.08609
+[34]	train-mlogloss:0.00347	eval-mlogloss:0.08572
+findfont: Failed to find font weight 1000, now using 700.
+findfont: Failed to find font weight 80, now using 400.
+accuracy_score: 0.9625
+f1_score: 0.9625
+confusion_matrix（行: actual, 列: predict, 件数）:
+[[100   0   0   0]
+ [  1  98   0   1]
+ [  0   0  93   7]
+ [  0   4   2  94]]
+ConfusionMatrixを出力しました。

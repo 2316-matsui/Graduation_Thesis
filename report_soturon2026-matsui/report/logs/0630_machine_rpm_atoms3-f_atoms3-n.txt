@@ -1,0 +1,62 @@
+s:\soturon2026-matsui\npy
+各ファイルの形状:
+  0rpm: (500, 1, 64)
+  3000rpm: (500, 1, 64)
+  6000rpm: (500, 1, 64)
+  9000rpm: (500, 1, 64)
+
+結合後のデータ形状:
+  Xdata の形状: (2000, 1, 64)
+  label の形状: (2000,)
+[0]	train-mlogloss:0.96462	eval-mlogloss:1.05255
+[1]	train-mlogloss:0.71511	eval-mlogloss:0.85176
+[2]	train-mlogloss:0.54851	eval-mlogloss:0.71340
+[3]	train-mlogloss:0.42854	eval-mlogloss:0.61742
+[4]	train-mlogloss:0.34075	eval-mlogloss:0.55039
+[5]	train-mlogloss:0.27067	eval-mlogloss:0.49214
+[6]	train-mlogloss:0.22076	eval-mlogloss:0.44635
+[7]	train-mlogloss:0.18036	eval-mlogloss:0.41524
+[8]	train-mlogloss:0.14884	eval-mlogloss:0.38176
+[9]	train-mlogloss:0.12399	eval-mlogloss:0.35850
+[10]	train-mlogloss:0.10465	eval-mlogloss:0.33746
+[11]	train-mlogloss:0.08893	eval-mlogloss:0.32100
+[12]	train-mlogloss:0.07565	eval-mlogloss:0.30408
+[13]	train-mlogloss:0.06466	eval-mlogloss:0.29583
+[14]	train-mlogloss:0.05556	eval-mlogloss:0.28616
+[15]	train-mlogloss:0.04833	eval-mlogloss:0.27769
+[16]	train-mlogloss:0.04199	eval-mlogloss:0.27268
+[17]	train-mlogloss:0.03687	eval-mlogloss:0.26765
+[18]	train-mlogloss:0.03284	eval-mlogloss:0.26137
+[19]	train-mlogloss:0.02918	eval-mlogloss:0.25618
+[20]	train-mlogloss:0.02619	eval-mlogloss:0.25475
+[21]	train-mlogloss:0.02369	eval-mlogloss:0.25190
+[22]	train-mlogloss:0.02160	eval-mlogloss:0.25041
+[23]	train-mlogloss:0.01955	eval-mlogloss:0.24591
+[24]	train-mlogloss:0.01790	eval-mlogloss:0.24426
+[25]	train-mlogloss:0.01644	eval-mlogloss:0.24032
+[26]	train-mlogloss:0.01529	eval-mlogloss:0.23755
+[27]	train-mlogloss:0.01428	eval-mlogloss:0.23360
+[28]	train-mlogloss:0.01332	eval-mlogloss:0.23084
+[29]	train-mlogloss:0.01246	eval-mlogloss:0.23109
+[30]	train-mlogloss:0.01179	eval-mlogloss:0.22988
+[31]	train-mlogloss:0.01115	eval-mlogloss:0.22980
+[32]	train-mlogloss:0.01057	eval-mlogloss:0.23007
+[33]	train-mlogloss:0.01009	eval-mlogloss:0.23041
+[34]	train-mlogloss:0.00965	eval-mlogloss:0.23074
+[35]	train-mlogloss:0.00927	eval-mlogloss:0.23083
+[36]	train-mlogloss:0.00888	eval-mlogloss:0.23219
+[37]	train-mlogloss:0.00853	eval-mlogloss:0.23005
+[38]	train-mlogloss:0.00821	eval-mlogloss:0.23022
+[39]	train-mlogloss:0.00791	eval-mlogloss:0.23010
+[40]	train-mlogloss:0.00768	eval-mlogloss:0.23065
+[41]	train-mlogloss:0.00742	eval-mlogloss:0.22982
+findfont: Failed to find font weight 1000, now using 700.
+findfont: Failed to find font weight 80, now using 400.
+accuracy_score: 0.9100
+f1_score: 0.9102
+confusion_matrix（行: actual, 列: predict, 件数）:
+[[ 85   9   6   0]
+ [  1  87  12   0]
+ [  4   4  92   0]
+ [  0   0   0 100]]
+ConfusionMatrixを出力しました。
