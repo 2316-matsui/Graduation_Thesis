@@ -17,7 +17,7 @@
 \usepackage{jgraduate20}     % jgraduate20.styを読み込む
 \usepackage[dvipdfmx]{graphicx}
 \usepackage[dvipdfmx]{color}
-\graphicspath{{./figures/}}  
+\graphicspath{{./figures/}}
 \usepackage{makeidx}          % 索引作成用
 \usepackage{ascmac}	% required for `\screen' (yatex added)
 \usepackage{color}
@@ -109,8 +109,9 @@
 これらの課題を解決できる可能性のある技術として、Wi-FiのCSI（Channel State Information）を用いたセンシングが注目されている。
 CSIは、Wi-Fi通信における伝送路特性を示すデータであり、送受信機間の空間の揺らぎを電波の振幅・位相の変化として捉えることができる。
 電波は暗い場所でも使うことができ、薄い壁や小物といった遮蔽物を透過する。また、見守られている人が機器を装着する必要もない。
-カメラ型に比べて映像を扱わないためプライバシーへの懸念も少ない。
-
+また、カメラ型に比べて映像を扱わないためプライバシーへの懸念も少ない。
+ここで、Wi-Fiセンシングに用いる機器として、ほとんどの家庭に設置されているWi-FiルータをWi-Fiセンシングにおける送信機として用いることができれば大幅なコスト削減につながるので、
+コストの面においてもWi-Fiセンシングに利点があるといえる。
 本研究の目的は、家庭用Wi-Fiルータがどの程度の精度でセンシング可能かを明らかにすることである。
 
 \section{通信インフラとしてのルータ}
@@ -152,11 +153,48 @@ CSIの取得には、Intel5300用のCSI Tool、Atheros CSI Toolなどのツー�
 \section{Wi-Fiについて}
 Wi-Fiは、IEEE 802.11規格に基づく無線LANの通信方式であり、家庭や商業施設といった、様々な施設で使用されている。
 ルータなどのアクセスポイントとスマートフォンやPCなどの端末が、電波を介してデータを送受信する。
-使用する周波数帯には2.4GHz帯と5GHz帯があり、規格の世代によって対応する周波数帯や通信速度が異なる。
+IEEE 802.11には、策定された時期ごとにいくつかの世代があり、規格の世代によって対応する周波数帯や通信速度が異なる。
 
-本研究で使用した機器が対応する規格は次の通りである。
-AtomS3およびアンテナ付きESP32S3は、2.4GHz帯のIEEE 802.11n（Wi-Fi 4）に対応する。
-ルータ（Aterm WX3000HP）は、2.4GHz帯および5GHz帯のIEEE 802.11ax（Wi-Fi 6）に対応する。
+電波の速さを$c$（約$3\times10^8$\,m/s）、周波数を$f$とすると、波長$\lambda$は次式で表される。
+\begin{equation}
+  \lambda = \frac{c}{f}
+  \label{eq:wavelength}
+\end{equation}
+
+電波は光や音と同じように波の性質を持っており、単に空間をまっすぐ進むだけではない。
+壁や家具といった物体にぶつかったのちに跳ね返る反射、物体の裏側に回り込んで届く回折、物体を通り抜ける透過が起きる。
+通常のWi-Fi通信では、こうした現象による電波の減衰や乱れは、通信の品質を下げる原因となる。
+しかし、視点を変えると、電波の乱れ方には、空間にどのような物体があり、それがどのように動いているかという情報が含まれていることになる。
+この考え方をもとに、電波の乱れ方から空間の様子を推定するのがWi-Fiセンシングである。
+\section{マルチパスについて}
+見通しの良い屋外と異なり、一般的な屋内の環境では、壁や家具、人といった様々な障害物が存在する。
+そのため、送信機から受信機までの電波の通り道は1本ではない。
+送信機から受信機まで障害物を介さず直接届く直接波に加え、壁や家具などに反射・回折したのちに遅れて届く反射波が受信機に届く。
+これをマルチパス伝搬という。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{multipath.png}
+  \caption{マルチパスの模式図}
+  \label{fig:multipath}
+\end{figure}
+経路 $i$ の振幅を $a_i$、遅延時間を $\tau_i$ とすると、周波数 $f$ における伝送路の伝達関数は式\ref{dentatsu}のように表せる\cite{karasawa}。
+\begin{equation}\label{dentatsu}
+H(f) = \sum_{i=1}^{L} a_i \, e^{-j2\pi f \tau_i}
+\end{equation}
+
+\section{チャネルについて}
+無線通信で「チャネル」という語は、主に2つの意味で使われる。1つは通信に割り当てられた周波数の区間を指す周波数チャネルで、もう1つは送信機から受信機までの電波の通り道を指す伝送路である。
+本研究で扱うチャネル状態情報（CSI）は、ある周波数チャネルの中で伝送路がどのような状態にあるかを表す量であり、両方の意味にまたがっている。
+周波数チャネルWi-Fiは主に2.4GHz帯と5GHz帯を使い、それぞれの帯域を複数のチャネルに区切っている。
+2.4GHz帯では中心周波数を5MHzずつずらしてチャネルが定められているが、1つのチャネルは約20MHzの幅を持つため、隣り合うチャネルどうしは周波数が重なる。
+また、波長が長いため障害物の裏側に回り込みやすく、遠くまで届きやすい。
+一方で、電子レンジやBluetooth機器も同じ周波数帯を使うため、電波が混み合いやすい。
+5GHz帯では20MHz間隔でチャネルが並ぶため、チャネルどうしは重ならない。
+高速に通信でき、ほかの機器との干渉も少ないが、障害物による減衰が大きく、届く距離が短い。
+また、Wi-FiはOFDM（直交周波数分割多重）方式を用いており、1つのチャネルをさらに多数の狭いサブキャリアに分けて、それぞれで並行してデータを送る。
+20MHz幅のチャネルでは、サブキャリアの間隔は312.5kHzである。
+各経路の波は周波数によって位相がずれるため、強め合う周波数と弱め合う周波数が生じる。
+つまり、同じチャネル内でもサブキャリアごとに受信状態が異なる（周波数選択性フェージング）\cite{karasawa}。
 \section{OFDMについて}
 Wi-Fiでは、OFDM（Orthogonal Frequency Division Multiplexing：直交周波数分割多重）と呼ばれる通信方式が用いられている。
 OFDMは、送信するデータを多数の狭い帯域の搬送波（サブキャリア）に分割し、それらを同時に送信する方式である。
@@ -170,7 +208,7 @@ Wi-Fi電波は、空間を伝搬する間に壁や家具、人体などで反射
 \section{CSIについて}
 \subsection{CSIの仕組み}
 CSI（Channel State Information：チャネル状態情報）とは、Wi-Fi通信における伝送路特性を示すデータである。
-送信された信号SIは複素数の行列として取得され、その要素 $h_{ij}$ は次のように実部 $a_{ij}$ と虚部 $b_{ij}$ で表される。
+送信された信号は複素数の行列として取得され、その要素 $h_{ij}$ は次のように実部 $a_{ij}$ と虚部 $b_{ij}$ で表される。
 \begin{equation}
 h_{ij} = a_{ij} + j·b_{ij}
 \end{equation}
@@ -180,7 +218,71 @@ h_{ij} = a_{ij} + j·b_{ij}
 位相：\theta &= \tan^{-1}\left(\frac{b_{ij}}{a_{ij}}\right)
 \end{align}
 
-本研究で用いるESP32では、受信したパケットのHT-LTFからCSIを取得する。タイムスタンプ、パケット番号、および64組のサブキャリアの虚部と実部が、この順に出力される。
+本研究で用いるESP32では、受信したパケットのHT-LTF(High Throughtput Long Training Field)からCSIを取得する。
+タイムスタンプ、パケット番号、および64組のサブキャリアの虚部と実部が、この順に出力される。
+\subsection{トレーニングフィールドとCSIの推定}
+\label{sec:ltf}
+Wi-Fiのパケットの先頭には、データ本体の前に、受信機が信号を正しく受け取るためのプリアンブルが付いている。
+プリアンブルには、送信機と受信機の双方があらかじめ内容を知っている既知の信号であるトレーニングフィールド（LTF：Long Training Field）が含まれる。
+受信機は、実際に受信したトレーニングフィールドと、本来送られたはずの既知の信号を比べることで、伝送路によって各サブキャリアの振幅と位相がどれだけ変化したかを推定する。
+この推定結果がCSIである。
+
+本研究で用いるESP32-S3では、CSIは送信機からパケットを受信したときに推定される、サブキャリアごとの周波数応答として得られる\cite{espidf_csi}。
+1つのパケットには、パケットの種類に応じて、次の3種類のトレーニングフィールドが含まれる\cite{espidf_csi}。
+\begin{itemize}
+  \item LLTF（Legacy Long Training Field）：従来の規格（IEEE 802.11a/g）の形式のパケットにも含まれるトレーニングフィールド
+  \item HT-LTF（High Throughput Long Training Field）：IEEE 802.11n（HT）形式のパケットに含まれるトレーニングフィールド
+  \item STBC-HT-LTF：時空間ブロック符号（STBC）を用いて送信されたHT形式のパケットに含まれる、2つ目のHT-LTF
+\end{itemize}
+ESP32では、これらのうちどのトレーニングフィールドからCSIを取得するかを設定できる\cite{espidf_csi}。
+
+\subsection{パケットの種類と帯域幅（HT20とHT40）}
+\label{sec:ht20}
+受信したパケットにどのトレーニングフィールドが含まれ、何本のサブキャリアのCSIが得られるかは、パケットの種類と帯域幅によって決まる。
+パケットの種類には、従来規格の形式であるLegacyと、IEEE 802.11nの形式であるHTがある。
+HTのパケットは、帯域幅20\,MHzで送られる場合（HT20）と、隣り合う2つのチャネルを束ねた帯域幅40\,MHzで送られる場合（HT40）がある。
+HT40では、もとのチャネル（プライマリチャネル）に加えて、その上側または下側のチャネル(セカンダリチャネル)をつなげて用いる。
+
+Espressifの資料に示されている、IEEE 802.11a/gおよび802.11nで用いられるサブキャリアの範囲を表\ref{tab:subcarrier}に示す\cite{espidf_csi}。
+HT40では、HT20に比べておよそ2倍の本数のサブキャリアを使う。
+\begin{table}[htbp]
+  \centering
+  \caption{規格と帯域幅ごとのサブキャリアの範囲\cite{espidf_csi}}
+  \label{tab:subcarrier}
+  \begin{tabular}{l c c c}
+    \toprule
+    規格・帯域幅 & サブキャリア番号 & サブキャリア数 & データ用 \\
+    \midrule
+    802.11a/g（20\,MHz） & $-26\sim+26$ & 52 & 48 \\
+    802.11n HT20       & $-28\sim+28$ & 56 & 52 \\
+    802.11n HT40       & $-57\sim+57$ & 114 & 108 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+ESP32が出力するCSIは、パケットの種類、帯域幅、STBCの有無によって長さが変わる\cite{espidf_csi}。
+帯域幅20\,MHzの場合の例を表\ref{tab:csi_len}に示す。
+各サブキャリアは、虚部、実部の順に符号付き1バイトずつ、計2バイトで格納され、LLTF、HT-LTF、STBC-HT-LTFの順に並ぶ\cite{espidf_csi}。
+\begin{table}[htbp]
+  \centering
+  \caption{帯域幅20\,MHzのパケットから得られるCSI（全フィールドを取得する場合）\cite{espidf_csi}}
+  \label{tab:csi_len}
+  \begin{tabular}{l c c c}
+    \toprule
+    パケットの種類 & STBC & 含まれるトレーニングフィールド & CSIの長さ \\
+    \midrule
+    non-HT & なし & LLTF                         & 128バイト \\
+    HT20   & なし & LLTF, HT-LTF                 & 256バイト \\
+    HT20   & あり & LLTF, HT-LTF, STBC-HT-LTF    & 384バイト \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+各フィールドは64本分（$-32\sim+31$）のサブキャリアを持ち、1本あたり2バイトであるため、1つのフィールドにつき128バイトとなる。
+受信したパケットの種類、帯域幅、STBCの有無、CSIの長さは、ESP32がCSIとともに出力する受信情報から確認できる\cite{espidf_csi}。
+
+本研究では、受信機の設定により、HT-LTFのみからCSIを取得した。
+したがって、HT20のパケットを受信した場合、1パケットあたりのCSIは64本のサブキャリア分の複素数、すなわち128個の値となる。
+受信機からは、タイムスタンプ、パケット番号、および64組のサブキャリアの虚部と実部が、この順に出力される。
 \subsection{CSIのセンシングへの利用}
 伝送路上の物体や人が動くと、反射・散乱の状態が変化し、CSIの振幅と位相が変化する。
 この変化を観測することで、送受信機間の空間で生じた動きを推定できる。これがCSIを用いたWi-Fiセンシングの原理である。
@@ -194,16 +296,32 @@ h_{ij} = a_{ij} + j·b_{ij}
 送信機にはルータ、AtomS3、アンテナ付きESP32S3の3種類を用い、受信機にはAtomS3とアンテナ付きESP32S3の2種類を用いた。
 
 \section{CSI取得の全体像}
-CSIは、受信機が送信機からのパケットを受信した際に、そのパケットから取得される。
-したがって、CSIを取得するには、送信機が継続的にパケットを送信し、受信機がそれを受信する必要がある。
-送信機の種類によって、パケットを送信させる方法が異なる。
+CSIは、受信機が送信機からのパケットを受信した際に、そのパケットのトレーニングフィールドから推定される。
+したがって、CSIを取得するには、送信機が継続的にパケットを送信し、受信機がそれを受信し続ける必要がある。
 
-受信機（AtomS3、アンテナ付きESP32S3）では、Espressif Systemsが提供するESP32用のCSI取得ツールesp-csi\cite{espcsi}を用いてCSIを取得した。
-受信したパケットのHT-LTFからCSIを取得し、タイムスタンプ、パケット番号、および64組のサブキャリアの虚部と実部が、この順に出力される。
+受信機はUSBでPCに接続し、取得したCSIをシリアル通信（921600\,bps）でPCに送る。
+PCでは記録用のプログラムにより、受信したデータを1ファイルあたり一定のパケット数ごとにtxt形式で保存する。
+\section{受信機の設定}
+\label{sec:rx_setting}
+受信機では、取得するCSIの種類、送信元の絞り込み、受信ゲインの扱い、PCへの出力形式を設定した。
+以下では、ルータ送信機の測定に用いた受信プログラムをもとに説明する。
+
+\subsection{取得するCSIの種類}
+ESP32では、受信したパケットのどのトレーニングフィールドからCSIを取得するかを設定できる。
+本研究では、たHT-LTFからのみCSIを取得するように設定し、L-LTFおよびSTBC使用時の2つ目のHT-LTFからは取得しない設定とした。
+これにより、1パケットあたりのCSIは、64サブキャリア分の複素数（128個の値）となる。
+また、ESP32は受信した電波の強さに応じて受信ゲイン（AGCゲインおよびFFTゲイン）を自動で調整する設定で行った。
+
+\subsection{PCへの出力形式}
+受信機は、受信したCSIをパケットごとにすぐPCへ送るのではなく、500パケット分をいったん受信機内のメモリに溜め、溜まった時点でまとめて出力した。
+これは、受信のたびにシリアル出力を行うと、出力の処理に時間がかかり、その間に受信したパケットを取りこぼすおそれがあるためである。
+まとめて出力する際には、先頭に区切りを示すヘッダ行（出力回数）を付けた。
+各パケットのデータは1行で出力され、タイムスタンプ、バッファ内のパケット番号、64サブキャリア分の虚部と実部の、計130個の値をカンマで区切った形式である。
 
 \section{各送信機のCSI取得}
+本研究のシステム構成を図\ref{fig:system}に示す。
 AtomS3およびアンテナ付きESP32S3を送信機とする場合は、送信機側のマイコン自身が一定の間隔でパケットを送信し、受信機がそのパケットからCSIを取得した。
-
+本研究においては、パケットの送信周波数は100Hz、帯域幅はHT40とし、チャネルはch1、ch11を使用した。
 それに対しルータは、CSIを取得するための専用機能や、パケットを任意の間隔で送信させる機能を持たない。
 そこで本研究では、ルータ送信機の場合、次の方法でCSIを取得した。
 受信機（ESP32系マイコン）からルータに対してPingを継続的に送信し、ルータが返すPing replyを受信機が受け取る。
@@ -212,7 +330,15 @@ AtomS3およびアンテナ付きESP32S3を送信機とする場合は、送信�
 通信インフラとして稼働しているルータを、そのままセンシングの送信機として利用できる点が、この方法の利点である。
 ただし、Ping replyの送信間隔は、ルータ側の処理や通信状況に左右される。
 そのため、マイコン送信機に比べてパケットの到着間隔は不規則になることがある。
-
+本研究においては、パケットの送信周波数は100Hz、実験2のラウンド測定においては45Hzに設定した。
+また、帯域幅はルータの都合上、通信環境によって自動で切り替わる。
+チャネルはマイコン送信機の時と同じく、ch1およびch11を使用した。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{system.png}
+  \caption{本研究におけるシステムの構成図}
+  \label{fig:system}
+\end{figure}
 \chapter{実験：共通条件}
 \section{実験目的}
 本研究の実験の目的は、人間の動きと比べ動きが常に一定であるNCフライス盤のドリルの回転数を識別対象とし、送信機にルータとマイコンを用いた場合の分類精度を比較することにより、
@@ -268,13 +394,13 @@ ESP32系マイコンは、CSI取得ツールesp-csiを用いて、受信機と�
 \centering
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{AtomS3.png}
+    \includegraphics[width=0.8\columnwidth]{AtomS3.jpg}
     \caption{AtomS3}
     \label{fig:a}
 \end{minipage}
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{esp32s3.png}
+    \includegraphics[width=0.8\columnwidth]{esp32s3.jpg}
     \caption{ESP32S3}
     \label{fig:b}
 \end{minipage}
@@ -283,7 +409,7 @@ ESP32系マイコンは、CSI取得ツールesp-csiを用いて、受信機と�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.3\linewidth]{router.png}
+  \includegraphics[width=0.3\linewidth]{router.jpg}
   \caption{使用したルータ(Aterm WX3000HP)}
   \label{fig:result}
 \end{figure}
@@ -292,13 +418,13 @@ ESP32系マイコンは、CSI取得ツールesp-csiを用いて、受信機と�
 \centering
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{NC.png}
+    \includegraphics[width=0.8\columnwidth]{NC.jpg}
     \caption{NCフライス盤}
     \label{fig:c}
 \end{minipage}
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{k-21.png}
+    \includegraphics[width=0.8\columnwidth]{k-21.jpg}
     \caption{HOZAN k-21}
     \label{fig:d}
 \end{minipage}
@@ -314,13 +440,13 @@ ESP32系マイコンは、CSI取得ツールesp-csiを用いて、受信機と�
 \centering
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{2214.png}
+    \includegraphics[width=0.8\columnwidth]{2214.jpg}
     \caption{2214ものづくり工房}
     \label{fig:e}
 \end{minipage}
 \begin{minipage}[b]{0.49\columnwidth}
     \centering
-    \includegraphics[width=0.8\columnwidth]{2228.png}
+    \includegraphics[width=0.8\columnwidth]{2228.jpg}
     \caption{2228実験室}
     \label{fig:f}
 \end{minipage}
@@ -405,9 +531,65 @@ Pingの頻度は、このルータが安定して応答できる45\,Hzとし、�
 HOZAN K-21のラウンド測定は、2228で、ルータ（far）→AtomS3（near）、ch1で行った。
 詳細は第6章で述べる。
 \section{評価方法}
-本研究では、XGBoostという学習器を用いて、機械学習による分類の精度を評価した。
+本研究では、XGBoostという学習器を用いて、機械学習による回転数の4クラス分類の精度を評価した。
 \subsection{XGBoostの理論}
+XGBoost(Extreme Gradient Boosting)は、勾配ブースティング法(Gradient Boosting Decision Tree : GBDT)を高速かつ高精度に拡張した
+機械学習のアルゴリズムの一つである。
+勾配ブースティング法は、勾配降下法、ブースティング、決定木の三つから成り立っている。
 
+決定木は、条件分岐によって問題を解く機械学習の手法である。
+データセットを解析し、もっとも重要な特徴量を見つけるために質問を行い、その答えに基づいてを分割していく。
+これにより、木の枝葉が分岐していくような構造を持つ決定木が形成される。
+
+ブースティングは、分類期の誤差を新しい分類期が引き継いで誤差を小さくしていく機械学習の手法である。
+複数の学習機をつなげていって、より高精度なモデルを構築する。
+一つのモデルを学習させた後に、その誤りに重点を置いて新たなモデルを学習させる。これを繰り返すことによって、予測精度が向上する。
+
+勾配降下法は、誤差の最小値を見つけるために、関数の勾配を利用する機械学習の手法である。
+関数の勾配を計算し、その逆方向に少しずつ移動していくことで最小値を見つける。
+これによって、機械学習のモデルのパラメータを最適化することができる。
+
+XGBoostは、この勾配ブースティング法をもとにスケーラビリティ(拡張性)と計算速度を重視して設計されている。
+正規化を用いて過学習を抑制し、欠損値の扱いを工夫している。
+本研究におけるXGBoostの設定を表\ref{tab:XGBoost}に示す。
+\begin{table}[H]
+  \centering
+  \caption{XGBoostの設定値}
+  \label{tab:XGBoost}
+  \footnotesize
+  \begin{tabular}{c c c}
+    \toprule
+      項目 & 設定値\\
+    \midrule
+      目的関数 & softmax\\
+      評価関数 & mlogloss\\
+      クラス数 & 4\\
+      ラウンド数 & 100 \\
+      早期終了 & 10 \\
+      その他 & 規定値\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{訓練用データと評価用データの分け方}
+同じデータを用いても、訓練用データ、評価用データをどう分けるのかによって結果が変わることがある。
+本実験の機械学習におけるデータの分け方を表\ref{tab:split}に示す。
+\begin{table}[H]
+  \centering
+  \caption{機械学習におけるデータの分け方}
+  \label{tab:split}
+  \footnotesize
+  \begin{tabular}{l l }
+    \toprule
+      分け方の名称 & 内容\\
+    \midrule
+      ランダム分割 & 各クラスのファイルをクラスの比率を保った状態で8:2に分け、8を訓練用データとして用い、2を評価用データとして用いる\\
+      日を残す分割 & 同じ配置、同じ送受信機で数日にわたって測定したデータのうち、一日分を評価用データとして用い、残りは訓練用データとして用いる\\
+      周を残す分割 & 実験2のラウンド測定において、7周分のデータを訓練用データとして用い、残り1周分のデータを評価用データとして用いる\\
+      
+    \bottomrule
+  \end{tabular}
+\end{table}
 \chapter{実験1：セッション測定による送受信条件の比較}
 \section{目的}
 送信機の種類（ルータ、AtomS3、アンテナ付きESP32S3）、受信機の種類、距離条件、チャネルによって、回転数の分類精度がどのように変わるかを明らかにする。
@@ -446,7 +628,7 @@ HOZAN K-21のラウンド測定は、2228で、ルータ（far）→AtomS3（nea
   \end{tabular}
 
   \vspace{1mm}
-  {\footnotesize ESP32S3はアンテナ付きESP32S3を表す。}
+  {\footnotesize ※ESP32S3はアンテナ付きESP32S3を表す。}
 \end{table}
 
 \section{実験方法}
@@ -485,7 +667,7 @@ K-21は3段のベルト変速であるため、回転数は0、2100、4500、620
 回転数は、タコメータで測定して確認した。
 送信機はルータ（far）、受信機はAtomS3（near）、チャネルはch1、1ファイルあたりのパケット数は500パケット（約8.4\,s）とした。
 
-この機械は長時間連続で回すとモータが熱で焼損するおそれがあるため、40ファイル（約7分）を1ブロックとし、ブロックごとに回転数を入れ替えて測定した。
+この機械は長時間連続で回すとモータが熱で焼損するおそれがあるため、40ファイル（約7分）を1とし、ブロックごとに回転数を入れ替えて測定した。
 測定日とブロック数を表\ref{tab:k21}に示す。
 0、2100、4500\,rpmは同じ5日に分けて測定したため、同じ回転数を別の日に測ったデータと、別の回転数を同じ日に測ったデータの両方がある。
 ただし6200\,rpmは、機械の都合で他のクラスとは別の日（11/2、11/3）に測定した。
@@ -536,10 +718,15 @@ Data in Brief, Vol.57, 111101 (2024).
 \bibitem{zhao}
 Z. Zhao, T. Chen, F. Meng, H. Li, X. Li, and G. Zhu, ``Finding the missing data: A BERT-inspired approach against package loss in wireless sensing,''
 Proc. IEEE INFOCOM 2024 Workshops (INFOCOM WKSHPS), pp.1--6 (2024).
+\bibitem{karasawa}唐沢好男,ディジタル移動通信の電波伝搬基礎,コロナ社,2003
 \bibitem{OFDM}伊丹誠, わかりやすいOFDM技術, オーム社,2005
 \bibitem{espcsi}
 Espressif Systems, ``ESP-CSI,'' GitHub.
 \url{https://github.com/espressif/esp-csi} 
+ 
+\bibitem{espidf_csi}
+Espressif Systems, ``Wi-Fi Vendor Features --- Wi-Fi Channel State Information,'' ESP-IDF Programming Guide (ESP32-S3, latest).
+\url{https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/wifi-driver/wifi-vendor-features.html}
 
 \end{thebibliography}
 \end{document}
